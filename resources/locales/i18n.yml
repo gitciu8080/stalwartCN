@@ -457,7 +457,7 @@ calendar.updated_invitation:
   fi-FI: Päivitetty kutsu
   nb-NO: Oppdatert invitasjon
   tr-TR: Güncellenmiş davet
-  zh-CN: 更新的邀请
+  zh-CN: 已更新的邀请
   zh-TW: 已更新的邀請
   ja-JP: 更新された招待
   ko-KR: 업데이트된 초대
@@ -3305,7 +3305,7 @@ web.book_attendees:
   fi-FI: "Osallistujat: {names}"
   nb-NO: "Deltakere: {names}"
   tr-TR: "Katılımcılar: {names}"
-  zh-CN: "参加者：{names}"
+  zh-CN: "参与者：{names}"
   zh-TW: "參加者：{names}"
   ja-JP: "参加者: {names}"
   ko-KR: "참석자: {names}"
@@ -3344,7 +3344,7 @@ web.book_attendees_visible:
   fi-FI: "Muut osallistujat näkevät nimesi."
   nb-NO: "Andre deltakere ser navnet ditt."
   tr-TR: "Diğer katılımcılar adınızı görecek."
-  zh-CN: "其他参与者会看到你的姓名。"
+  zh-CN: "其他参与者会看到您的姓名。"
   zh-TW: "其他參與者會看到你的姓名。"
   ja-JP: "ほかの参加者にあなたの名前が表示されます。"
   ko-KR: "다른 참석자에게 이름이 표시됩니다."
@@ -4164,7 +4164,7 @@ web.book_captcha_note:
   fi-FI: Laskentatodiste, ei seurantaa
   nb-NO: Arbeidsbevis, ingen sporing
   tr-TR: İş kanıtı, izleme yok
-  zh-CN: 工作量证明，无跟踪
+  zh-CN: 工作量证明，无追踪
   zh-TW: 工作量證明，不追蹤
   ja-JP: プルーフ・オブ・ワーク方式、追跡なし
   ko-KR: 작업 증명 방식, 추적 없음
@@ -4632,7 +4632,7 @@ web.book_code_sent:
   fi-FI: Lähetimme 6-numeroisen koodin osoitteeseen {email}.
   nb-NO: Vi har sendt en 6-sifret kode til {email}.
   tr-TR: "{email} adresine 6 haneli bir kod gönderdik."
-  zh-CN: 我们已将6位验证码发送至 {email}。
+  zh-CN: 我们已将 6 位验证码发送至 {email}。
   zh-TW: 我們已將 6 位數驗證碼寄送至 {email}。
   ja-JP: 6桁のコードを{email}宛に送信しました。
   ko-KR: "{email}(으)로 6자리 코드를 보냈어요."
@@ -4866,7 +4866,7 @@ web.book_confirmed_elsewhere:
   fi-FI: "Sähköpostiosoitteesi vahvistettiin toisessa ikkunassa. Vahvistusviestissä on tiedot ja linkki varauksen hallintaan."
   nb-NO: "E-postadressen din ble bekreftet i et annet vindu. Bekreftelsen på e-post har detaljene og en lenke for å administrere bestillingen."
   tr-TR: "E-posta adresiniz başka bir pencerede onaylandı. Onay e-postasında ayrıntılar ve rezervasyonu yönetme bağlantısı var."
-  zh-CN: "你的邮箱已在另一个窗口中确认。确认邮件中有详细信息和管理预订的链接。"
+  zh-CN: "您的邮箱已在另一个窗口中确认。确认邮件中包含详细信息和管理预约的链接。"
   zh-TW: "你的電子郵件已在另一個視窗中確認。確認郵件中有詳細資訊和管理預約的連結。"
   ja-JP: "メールアドレスは別のウィンドウで確認されました。確認メールに詳細と予約の管理用リンクがあります。"
   ko-KR: "이메일 주소가 다른 창에서 확인되었습니다. 확인 이메일에 세부 정보와 예약 관리 링크가 있습니다."
@@ -5958,7 +5958,7 @@ web.book_erased_kept:
   fi-FI: "Vastauksesi poistettiin. Itse varaus säilytetään {date} asti ja poistetaan sitten."
   nb-NO: "Svarene dine er fjernet. Selve bestillingen lagres til {date} og slettes deretter."
   tr-TR: "Yanıtlarınız kaldırıldı. Rezervasyonun kendisi {date} tarihine kadar saklanır, sonra silinir."
-  zh-CN: "你的回答已删除。预订本身将保留到 {date}，之后删除。"
+  zh-CN: "您的回答已移除。预约记录将保留至 {date}，之后删除。"
   zh-TW: "你的回答已移除。預約本身會保留到 {date}，之後刪除。"
   ja-JP: "回答は削除されました。予約自体は {date} まで保存され、その後削除されます。"
   ko-KR: "답변이 삭제되었습니다. 예약 자체는 {date}까지 보관된 후 삭제됩니다."
@@ -6075,7 +6075,7 @@ web.book_err_captcha:
   fi-FI: Roskapostitarkistus epäonnistui. Yritä uudelleen.
   nb-NO: Spam-sjekken mislyktes. Prøv igjen.
   tr-TR: Spam önleme kontrolü başarısız oldu. Lütfen tekrar deneyin.
-  zh-CN: 垃圾信息检查未通过，请重试。
+  zh-CN: 反垃圾验证未通过，请重试。
   zh-TW: 垃圾訊息檢查未通過，請再試一次。
   ja-JP: スパム対策の確認に失敗しました。もう一度お試しください。
   ko-KR: 스팸 방지 확인에 실패했어요. 다시 시도해 주세요.
@@ -6582,7 +6582,7 @@ web.book_err_unsure:
   fi-FI: "Varausta ei voitu vahvistaa. Se on ehkä silti onnistunut, joten tarkista saapuneet viestit ennen kuin varaat uudelleen."
   nb-NO: "Vi kunne ikke bekrefte bestillingen din. Den kan ha gått gjennom, så sjekk innboksen før du bestiller på nytt."
   tr-TR: "Rezervasyonunuz onaylanamadı. Yine de tamamlanmış olabilir; tekrar rezervasyon yapmadan önce gelen kutunuzu kontrol edin."
-  zh-CN: "无法确认你的预订。预订可能已经成功，请先查看收件箱，再重新预订。"
+  zh-CN: "无法确认您的预约。预约可能已经成功，请先查看收件箱中的确认邮件，再决定是否重新预约。"
   zh-TW: "無法確認你的預約。預約可能已經成功，請先查看收件匣，再重新預約。"
   ja-JP: "予約を確認できませんでした。予約が完了している可能性があるため、再度予約する前に受信トレイを確認してください。"
   ko-KR: "예약을 확인하지 못했습니다. 예약이 완료되었을 수 있으니 다시 예약하기 전에 받은편지함을 확인하세요."
@@ -7050,7 +7050,7 @@ web.book_group_text:
   fi-FI: one={n} paikka jäljellä. Kutsusi on matkalla.;other={n} paikkaa jäljellä. Kutsusi on matkalla.
   nb-NO: one={n} plass er igjen. Invitasjonen din er på vei.;other={n} plasser er igjen. Invitasjonen din er på vei.
   tr-TR: other={n} yer kaldı. Davetiniz yolda.
-  zh-CN: other=还剩 {n} 个座位。您的邀请已在路上。
+  zh-CN: other=还剩 {n} 个座位。您的邀请正在发送中。
   zh-TW: other=還剩 {n} 個座位。您的邀請已在路上。
   ja-JP: other=残り{n}席です。招待をお送りしています。
   ko-KR: other=남은 자리는 {n}개예요. 초대장을 보내는 중이에요.
@@ -8142,7 +8142,7 @@ web.book_link_sent_text:
   fi-FI: "Avaa se viimeistelläksesi varauksen. Aikaa ei ole varattu ennen kuin vahvistat, joten joku muu voi varata sen sillä välin."
   nb-NO: "Åpne den for å fullføre bestillingen. Tidspunktet er ikke reservert før du bekrefter, så noen andre kan ta det i mellomtiden."
   tr-TR: "Rezervasyonu tamamlamak için açın. Onaylayana kadar saat ayrılmaz, bu sırada başka biri alabilir."
-  zh-CN: "打开它以完成预订。在你确认之前该时间不会被保留，其他人可能会先预订。"
+  zh-CN: "打开链接以完成预约。在您确认之前该时间不会被保留，其他人可能会先预约。"
   zh-TW: "開啟它以完成預約。在你確認之前該時間不會保留，其他人可能會先預約。"
   ja-JP: "開いて予約を完了してください。確認するまで時間は確保されないため、その間に他の人が予約する可能性があります。"
   ko-KR: "열어서 예약을 완료하세요. 확인하기 전까지는 시간이 확보되지 않으므로 그 사이에 다른 사람이 예약할 수 있습니다."
@@ -9429,7 +9429,7 @@ web.book_no_times_day:
   fi-FI: Tälle päivälle ei ole enää aikoja.
   nb-NO: Ingen tider igjen denne dagen.
   tr-TR: Bu günde boş saat kalmadı.
-  zh-CN: 这一天没有剩余时间。
+  zh-CN: 当天已无可用时间。
   zh-TW: 這一天沒有剩餘時間。
   ja-JP: この日の空きはありません。
   ko-KR: 이 날은 남은 시간이 없어요.
@@ -9585,7 +9585,7 @@ web.book_no_times_title:
   fi-FI: Ei vapaita aikoja juuri nyt
   nb-NO: Ingen ledige tider akkurat nå
   tr-TR: Şu anda boş saat yok
-  zh-CN: 目前没有空闲时间
+  zh-CN: 目前暂无可用时间
   zh-TW: 目前沒有空閒時間
   ja-JP: 現在空いている時間はありません
   ko-KR: 지금은 예약 가능한 시간이 없어요
@@ -11070,7 +11070,7 @@ web.book_reason_wentElsewhere:
   fi-FI: Valitsi muualla
   nb-NO: Valgte noe annet
   tr-TR: Başka yere gitti
-  zh-CN: 选择了其他方案
+  zh-CN: 已另作安排
   zh-TW: 選擇了其他方案
   ja-JP: 他を利用する
   ko-KR: 다른 곳을 이용함
@@ -11499,7 +11499,7 @@ web.book_reschedule_instead:
   fi-FI: Ajoita sen sijaan uudelleen
   nb-NO: Endre tidspunkt i stedet
   tr-TR: Bunun yerine yeniden planla
-  zh-CN: 改为改期
+  zh-CN: 改为调整时间
   zh-TW: 改為改期
   ja-JP: 代わりに日時を変更
   ko-KR: 대신 일정 변경
@@ -15321,7 +15321,7 @@ web.book_verify_code_note:
   fi-FI: Lähetämme sinulle sähköpostilla 6-numeroisen koodin osoitteen vahvistamiseksi.
   nb-NO: Vi sender deg en 6-sifret kode på e-post for å bekrefte adressen din.
   tr-TR: Adresinizi onaylamak için size e-postayla 6 haneli bir kod göndeririz.
-  zh-CN: 我们会通过邮件向您发送6位验证码以确认地址。
+  zh-CN: 我们会通过邮件向您发送 6 位验证码以确认邮箱地址。
   zh-TW: 我們會透過電子郵件寄送 6 位數驗證碼，以確認您的地址。
   ja-JP: アドレスを確認するため、6桁のコードをメールでお送りします。
   ko-KR: 주소를 확인할 수 있도록 6자리 코드를 이메일로 보내 드려요.
@@ -15399,7 +15399,7 @@ web.book_verify_link_note:
   fi-FI: Lähetämme sinulle sähköpostilla linkin osoitteen vahvistamiseksi.
   nb-NO: Vi sender deg en lenke på e-post for å bekrefte adressen din.
   tr-TR: Adresinizi onaylamak için size e-postayla bir bağlantı göndeririz.
-  zh-CN: 我们会通过邮件向您发送链接以确认地址。
+  zh-CN: 我们会通过邮件向您发送链接以确认邮箱地址。
   zh-TW: 我們會透過電子郵件寄送連結，以確認您的地址。
   ja-JP: アドレスを確認するため、リンクをメールでお送りします。
   ko-KR: 주소를 확인할 수 있도록 링크를 이메일로 보내 드려요.
@@ -15711,7 +15711,7 @@ web.book_with:
   fi-FI: "{page}: {name}"
   nb-NO: "{page} med {name}"
   tr-TR: "{page}: {name}"
-  zh-CN: "{page}，与 {name}"
+  zh-CN: "{page}（与 {name}）"
   zh-TW: "{page}，與 {name}"
   ja-JP: "{name}との{page}"
   ko-KR: "{name}님과의 {page}"
@@ -15945,7 +15945,7 @@ web.book_wrong_code_none:
   fi-FI: "Koodi on väärä, eikä yrityksiä ole jäljellä. Aloita alusta ja valitse aika saadaksesi uuden koodin."
   nb-NO: "Koden er feil, og det er ingen forsøk igjen. Start på nytt og velg et tidspunkt for å få en ny kode."
   tr-TR: "Kod doğru değil ve deneme hakkınız kalmadı. Yeni kod almak için baştan başlayıp bir saat seçin."
-  zh-CN: "验证码不正确，且已没有尝试次数。请重新开始并选择时间以获取新验证码。"
+  zh-CN: "验证码不正确，且已无剩余尝试次数。请重新开始并选择时间以获取新验证码。"
   zh-TW: "驗證碼不正確，且已沒有嘗試次數。請重新開始並選擇時間以取得新驗證碼。"
   ja-JP: "コードが正しくなく、残りの試行回数がありません。最初からやり直して時間を選ぶと、新しいコードが届きます。"
   ko-KR: "코드가 올바르지 않으며 남은 시도 횟수가 없습니다. 다시 시작해 시간을 선택하면 새 코드를 받을 수 있습니다."
@@ -16413,7 +16413,7 @@ web.common_code_label:
   fi-FI: 6-numeroinen koodi
   nb-NO: 6-sifret kode
   tr-TR: 6 haneli kod
-  zh-CN: 6位验证码
+  zh-CN: 6 位验证码
   zh-TW: 6 位數驗證碼
   ja-JP: 6桁のコード
   ko-KR: 6자리 코드
@@ -17349,7 +17349,7 @@ web.common_retry_in:
   fi-FI: Voit yrittää uudelleen {time} kuluttua
   nb-NO: Du kan prøve igjen om {time}
   tr-TR: "{time} sonra tekrar denenebilir"
-  zh-CN: "{time}后可重试"
+  zh-CN: "{time} 后可重试"
   zh-TW: "{time}後可重試"
   ja-JP: "{time}後に再試行できます"
   ko-KR: "{time} 후에 다시 시도할 수 있어요"
@@ -17622,7 +17622,7 @@ web.common_signin_text:
   fi-FI: Syötä sähköpostiosoitteesi siirtyäksesi kirjautumissivulle.
   nb-NO: Skriv inn e-postadressen din for å gå videre til påloggingssiden.
   tr-TR: Oturum açma sayfanıza devam etmek için e-posta adresinizi girin.
-  zh-CN: 输入你的邮箱地址以前往登录页面。
+  zh-CN: 请输入您的邮箱地址以前往登录页面。
   zh-TW: 輸入你的電子郵件地址以前往登入頁面。
   ja-JP: サインインページに進むには、メールアドレスを入力してください。
   ko-KR: 로그인 페이지로 이동하려면 이메일 주소를 입력하세요.
@@ -17661,7 +17661,7 @@ web.common_signin_unavailable:
   fi-FI: Kirjautuminen ei ole käytettävissä tälle osoitteelle. Voit jatkaa vieraana.
   nb-NO: Pålogging er ikke tilgjengelig for denne adressen. Du kan fortsette som gjest.
   tr-TR: Bu adres için oturum açma kullanılamıyor. Misafir olarak devam edebilirsiniz.
-  zh-CN: 此地址无法登录。你可以以访客身份继续。
+  zh-CN: 此地址无法登录。您可以以访客身份继续。
   zh-TW: 此地址無法登入。你可以以訪客身分繼續。
   ja-JP: このアドレスではサインインできません。ゲストとして続行できます。
   ko-KR: 이 주소로는 로그인할 수 없습니다. 게스트로 계속할 수 있습니다.
@@ -17739,7 +17739,7 @@ web.common_skip:
   fi-FI: Siirry sisältöön
   nb-NO: Hopp til innhold
   tr-TR: İçeriğe geç
-  zh-CN: 跳到内容
+  zh-CN: 跳至正文内容
   zh-TW: 跳到內容
   ja-JP: 本文へスキップ
   ko-KR: 본문으로 건너뛰기
@@ -19299,7 +19299,7 @@ web.login_mfa_text:
   fi-FI: Anna todennussovelluksesi 6-numeroinen koodi.
   nb-NO: Skriv inn den 6-sifrede koden fra autentiseringsappen din.
   tr-TR: Kimlik doğrulayıcı uygulamanızdaki 6 haneli kodu girin.
-  zh-CN: 请输入验证器应用中的 6 位数字验证码。
+  zh-CN: 请输入身份验证器应用中的 6 位验证码。
   zh-TW: 請輸入驗證器應用程式中的 6 位數驗證碼。
   ja-JP: 認証アプリに表示される6桁のコードを入力してください。
   ko-KR: 인증 앱의 6자리 코드를 입력하세요.
@@ -19884,7 +19884,7 @@ web.login_scope_calendars:
   fi-FI: Lukea ja hallita kalentereitasi
   nb-NO: Lese og administrere kalenderne dine
   tr-TR: Takvimlerinizi okuma ve yönetme
-  zh-CN: 读取和管理你的日历
+  zh-CN: 读取和管理您的日历
   zh-TW: 讀取和管理你的行事曆
   ja-JP: カレンダーの閲覧と管理
   ko-KR: 캘린더 읽기 및 관리
@@ -19923,7 +19923,7 @@ web.login_scope_contacts:
   fi-FI: Lukea ja hallita yhteystietojasi
   nb-NO: Lese og administrere kontaktene dine
   tr-TR: Kişilerinizi okuma ve yönetme
-  zh-CN: 读取和管理你的联系人
+  zh-CN: 读取和管理您的联系人
   zh-TW: 讀取和管理你的聯絡人
   ja-JP: 連絡先の閲覧と管理
   ko-KR: 연락처 읽기 및 관리
@@ -20001,7 +20001,7 @@ web.login_scope_files:
   fi-FI: Lukea ja hallita tiedostojasi
   nb-NO: Lese og administrere filene dine
   tr-TR: Dosyalarınızı okuma ve yönetme
-  zh-CN: 读取和管理你的文件
+  zh-CN: 读取和管理您的文件
   zh-TW: 讀取和管理你的檔案
   ja-JP: ファイルの閲覧と管理
   ko-KR: 파일 읽기 및 관리
@@ -20040,7 +20040,7 @@ web.login_scope_full:
   fi-FI: Täysi pääsy tiliisi
   nb-NO: Full tilgang til kontoen din
   tr-TR: Hesabınıza tam erişim
-  zh-CN: 完全访问你的帐户
+  zh-CN: 完全访问您的账户
   zh-TW: 完整存取你的帳戶
   ja-JP: アカウントへのフルアクセス
   ko-KR: 계정에 대한 전체 액세스
@@ -20079,7 +20079,7 @@ web.login_scope_mail:
   fi-FI: Lukea, lähettää ja hallita sähköpostiasi
   nb-NO: Lese, sende og administrere e-posten din
   tr-TR: E-postalarınızı okuma, gönderme ve yönetme
-  zh-CN: 读取、发送和管理你的电子邮件
+  zh-CN: 读取、发送和管理您的电子邮件
   zh-TW: 讀取、傳送和管理你的電子郵件
   ja-JP: メールの閲覧、送信、管理
   ko-KR: 이메일 읽기, 보내기 및 관리
@@ -20118,7 +20118,7 @@ web.login_scope_offlineAccess:
   fi-FI: Pysyä yhdistettynä, kun et käytä sitä
   nb-NO: Forbli tilkoblet når du ikke bruker den
   tr-TR: Kullanmadığınızda da bağlı kalma
-  zh-CN: 在你不使用时保持连接
+  zh-CN: 在您不使用时保持连接
   zh-TW: 在你未使用時保持連線
   ja-JP: 使用していないときも接続を維持
   ko-KR: 사용하지 않을 때도 연결 유지
@@ -20157,7 +20157,7 @@ web.login_scope_openid:
   fi-FI: Nähdä tilisi nimen ja sähköpostiosoitteesi
   nb-NO: Se kontonavnet og e-postadressen din
   tr-TR: Hesap adınızı ve e-posta adresinizi görme
-  zh-CN: 查看你的帐户名和电子邮件地址
+  zh-CN: 查看您的账户名和电子邮件地址
   zh-TW: 查看你的帳戶名稱和電子郵件地址
   ja-JP: アカウント名とメールアドレスの表示
   ko-KR: 계정 이름과 이메일 주소 보기
@@ -20196,7 +20196,7 @@ web.login_scope_security:
   fi-FI: Hallita salasanojasi, pääsyavaimiasi, 2FA:ta, API-avaimiasi ja yhdistettyjä sovelluksia
   nb-NO: Administrere passord, tilgangsnøkler, 2FA, API-nøkler og tilkoblede apper
   tr-TR: Parolalarınızı, geçiş anahtarlarınızı, 2FA'yı, API anahtarlarınızı ve bağlı uygulamaları yönetme
-  zh-CN: 管理你的密码、通行密钥、双重验证、API 密钥和已连接的应用
+  zh-CN: 管理您的密码、通行密钥、双重验证、API 密钥和已连接的应用
   zh-TW: 管理你的密碼、密碼金鑰、雙重驗證、API 金鑰和已連結的應用程式
   ja-JP: パスワード、パスキー、2FA、API キー、接続済みアプリの管理
   ko-KR: 비밀번호, 패스키, 2FA, API 키 및 연결된 앱 관리
@@ -20235,7 +20235,7 @@ web.login_scope_settings:
   fi-FI: Hallita tilisi asetuksia ja salausavaimia
   nb-NO: Administrere kontoinnstillinger og krypteringsnøkler
   tr-TR: Hesap ayarlarınızı ve şifreleme anahtarlarınızı yönetme
-  zh-CN: 管理你的帐户设置和加密密钥
+  zh-CN: 管理您的账户设置和加密密钥
   zh-TW: 管理你的帳戶設定和加密金鑰
   ja-JP: アカウント設定と暗号化キーの管理
   ko-KR: 계정 설정 및 암호화 키 관리
@@ -20859,7 +20859,7 @@ web.poll_add_people:
   fi-FI: Lisää ihmisiä sähköpostilla
   nb-NO: Legg til personer via e-post
   tr-TR: E-postayla kişi ekle
-  zh-CN: 通过邮件添加人员
+  zh-CN: 通过邮箱添加人员
   zh-TW: 透過電子郵件新增人員
   ja-JP: メールで参加者を追加
   ko-KR: 이메일로 사람 추가
@@ -20898,7 +20898,7 @@ web.poll_add_people_hint:
   fi-FI: Paina Enteriä jokaisen osoitteen jälkeen.
   nb-NO: Trykk Enter etter hver adresse.
   tr-TR: Her adresten sonra Enter'a basın.
-  zh-CN: 输入每个地址后按 Enter 键。
+  zh-CN: 每输入一个地址后按回车键。
   zh-TW: 輸入每個地址後按 Enter 鍵。
   ja-JP: アドレスごとにEnterキーを押してください。
   ko-KR: 주소를 입력할 때마다 Enter를 누르세요.
@@ -21912,7 +21912,7 @@ web.poll_banner_returning_anon:
   fi-FI: Tervetuloa takaisin. Vastauksesi on täytetty alle.
   nb-NO: Velkommen tilbake. Svarene dine er fylt ut nedenfor.
   tr-TR: Tekrar hoş geldiniz. Yanıtlarınız aşağıda dolduruldu.
-  zh-CN: 欢迎回来。您的回答已填在下方。
+  zh-CN: 欢迎回来。您的回答已填写在下方。
   zh-TW: 歡迎回來。您的回答已填在下方。
   ja-JP: おかえりなさい。あなたの回答は下に入力されています。
   ko-KR: 다시 오셨네요. 이전 답변이 아래에 채워져 있어요.
@@ -22614,7 +22614,7 @@ web.poll_captcha_done:
   fi-FI: Roskapostitarkistus valmis.
   nb-NO: Spam-sjekken er fullført.
   tr-TR: Spam önleme kontrolü tamamlandı.
-  zh-CN: 垃圾信息检查已完成。
+  zh-CN: 反垃圾验证已完成。
   zh-TW: 垃圾訊息檢查已完成。
   ja-JP: スパム対策の確認が完了しました。
   ko-KR: 스팸 방지 확인이 끝났어요.
@@ -22653,7 +22653,7 @@ web.poll_captcha_solving:
   fi-FI: Selaimessasi suoritetaan lyhyt roskapostitarkistus…
   nb-NO: Kjører en kort spam-sjekk i nettleseren din…
   tr-TR: Tarayıcınızda kısa bir spam önleme kontrolü çalıştırılıyor…
-  zh-CN: 正在您的浏览器中运行简短的垃圾信息检查…
+  zh-CN: 正在您的浏览器中运行简短的反垃圾验证…
   zh-TW: 正在您的瀏覽器中執行簡短的垃圾訊息檢查…
   ja-JP: ブラウザーで簡単なスパム対策の確認を実行しています…
   ko-KR: 브라우저에서 간단한 스팸 방지 확인을 실행하는 중이에요…
@@ -22692,7 +22692,7 @@ web.poll_cell_label:
   fi-FI: "{option}: {answer}. Paina muuttaaksesi"
   nb-NO: "{option}: {answer}. Trykk for å endre"
   tr-TR: "{option}: {answer}. Değiştirmek için basın"
-  zh-CN: "{option}：{answer}。按下以更改"
+  zh-CN: "{option}：{answer}。点击以更改"
   zh-TW: "{option}：{answer}。按下以變更"
   ja-JP: "{option}：{answer}。押して変更"
   ko-KR: "{option}: {answer}. 눌러서 변경"
@@ -23355,7 +23355,7 @@ web.poll_closes_tomorrow:
   fi-FI: Sulkeutuu huomenna
   nb-NO: Stenger i morgen
   tr-TR: Yarın kapanıyor
-  zh-CN: 明天截止
+  zh-CN: 明天结束
   zh-TW: 明天截止
   ja-JP: 明日締め切り
   ko-KR: 내일 마감
@@ -23550,7 +23550,7 @@ web.poll_code_sent:
   fi-FI: Järjestäjä pyytää äänestäjiä vahvistamaan henkilöllisyytensä. Lähetimme 6-numeroisen koodin osoitteeseen {email}.
   nb-NO: Arrangøren ber de som stemmer om å bekrefte hvem de er. Vi har sendt en 6-sifret kode til {email}.
   tr-TR: Düzenleyen, oy verenlerden kimliklerini doğrulamasını istiyor. {email} adresine 6 haneli bir kod gönderdik.
-  zh-CN: 组织者要求投票者确认身份。我们已将6位验证码发送至 {email}。
+  zh-CN: 组织者要求投票者确认身份。我们已将 6 位验证码发送至 {email}。
   zh-TW: 主辦人要求投票者確認身分。我們已將 6 位數驗證碼寄送至 {email}。
   ja-JP: 主催者は投票者の本人確認を求めています。6桁のコードを{email}宛に送信しました。
   ko-KR: 주최자가 투표자의 신원 확인을 요청해요. {email}(으)로 6자리 코드를 보냈어요.
@@ -23589,7 +23589,7 @@ web.poll_code_sent_none:
   fi-FI: Järjestäjä pyytää äänestäjiä vahvistamaan henkilöllisyytensä. Lähetimme sinulle 6-numeroisen koodin.
   nb-NO: Arrangøren ber de som stemmer om å bekrefte hvem de er. Vi har sendt deg en 6-sifret kode.
   tr-TR: Düzenleyen, oy verenlerden kimliklerini doğrulamasını istiyor. Size 6 haneli bir kod gönderdik.
-  zh-CN: 组织者要求投票者确认身份。我们已向您发送6位验证码。
+  zh-CN: 组织者要求投票者确认身份。我们已向您发送 6 位验证码。
   zh-TW: 主辦人要求投票者確認身分。我們已向您寄送 6 位數驗證碼。
   ja-JP: 主催者は投票者の本人確認を求めています。6桁のコードを送信しました。
   ko-KR: 주최자가 투표자의 신원 확인을 요청해요. 6자리 코드를 보내 드렸어요.
@@ -23784,7 +23784,7 @@ web.poll_confirm_email_gone:
   fi-FI: Tätä koodia ei voi enää käyttää. Äänesi pysyy tallennettuna nykyisellä osoitteellasi.
   nb-NO: Denne koden kan ikke lenger brukes. Stemmen din er fortsatt lagret med nåværende adresse.
   tr-TR: Bu kod artık kullanılamaz. Oyunuz mevcut adresinizle kayıtlı kalır.
-  zh-CN: 此验证码已无法使用。你的投票仍以当前地址保存。
+  zh-CN: 此验证码已无法使用。您的投票仍以当前邮箱地址保存。
   zh-TW: 此驗證碼已無法使用。你的投票仍以目前的地址儲存。
   ja-JP: このコードはもう使用できません。投票は現在のアドレスで保存されたままです。
   ko-KR: 이 코드는 더 이상 사용할 수 없습니다. 투표는 현재 주소로 저장된 상태로 유지됩니다.
@@ -23862,7 +23862,7 @@ web.poll_confirm_email_text:
   fi-FI: Äänesi on tallennettu. Jos haluat käyttää osoitetta {email}, syötä sinne lähettämämme 6-numeroinen koodi.
   nb-NO: Stemmen din er lagret. For å bruke {email}, skriv inn den 6-sifrede koden vi sendte dit.
   tr-TR: Oyunuz kaydedildi. {email} adresini kullanmak için oraya gönderdiğimiz 6 haneli kodu girin.
-  zh-CN: 你的投票已保存。要使用 {email}，请输入我们发送到该邮箱的 6 位验证码。
+  zh-CN: 您的投票已保存。如需改用 {email}，请输入我们发送到该邮箱的 6 位验证码。
   zh-TW: 你的投票已儲存。若要使用 {email}，請輸入我們傳送到該信箱的 6 位數驗證碼。
   ja-JP: 投票は保存されました。{email} を使うには、そこに送信した6桁のコードを入力してください。
   ko-KR: 투표가 저장되었습니다. {email}을(를) 사용하려면 해당 주소로 보낸 6자리 코드를 입력하세요.
@@ -25071,7 +25071,7 @@ web.poll_email_my_link:
   fi-FI: Lähetä linkkini sähköpostilla
   nb-NO: Send meg lenken min på e-post
   tr-TR: Bağlantımı e-postayla gönder
-  zh-CN: 把我的链接发到邮箱
+  zh-CN: 将我的链接发送到邮箱
   zh-TW: 將我的連結寄到信箱
   ja-JP: リンクをメールで受け取る
   ko-KR: 내 링크를 이메일로 받기
@@ -25110,7 +25110,7 @@ web.poll_email_new_link:
   fi-FI: Lähetä uusi linkki sähköpostilla
   nb-NO: Send meg en ny lenke på e-post
   tr-TR: Yeni bağlantıyı e-postayla gönder
-  zh-CN: 把新链接发到邮箱
+  zh-CN: 将新链接发送到邮箱
   zh-TW: 將新連結寄到信箱
   ja-JP: 新しいリンクをメールで受け取る
   ko-KR: 새 링크를 이메일로 받기
@@ -25851,7 +25851,7 @@ web.poll_err_captcha:
   fi-FI: Roskapostitarkistus epäonnistui. Yritä uudelleen.
   nb-NO: Spam-sjekken mislyktes. Prøv igjen.
   tr-TR: Spam önleme kontrolü başarısız oldu. Lütfen tekrar deneyin.
-  zh-CN: 垃圾信息检查未通过，请重试。
+  zh-CN: 反垃圾验证未通过，请重试。
   zh-TW: 垃圾訊息檢查未通過，請再試一次。
   ja-JP: スパム対策の確認に失敗しました。もう一度お試しください。
   ko-KR: 스팸 방지 확인에 실패했어요. 다시 시도해 주세요.
@@ -26631,7 +26631,7 @@ web.poll_eyebrow_grid:
   fi-FI: Aikataulukysely
   nb-NO: Tilgjengelighetsavstemning
   tr-TR: Müsaitlik anketi
-  zh-CN: 空闲时间调查
+  zh-CN: 空闲时间投票
   zh-TW: 空閒時間調查
   ja-JP: 空き状況の投票
   ko-KR: 가능 시간 투표
@@ -26865,7 +26865,7 @@ web.poll_final_org_cancel_text:
   fi-FI: Voit yhä perua tapaamisen; kaikki kutsutut saavat peruutuksen.
   nb-NO: Du kan fortsatt avlyse møtet; alle inviterte får avlysningen.
   tr-TR: Toplantıyı hâlâ iptal edebilirsiniz; tüm davetliler iptal bildirimini alır.
-  zh-CN: 你仍可取消会议，所有受邀者都会收到取消通知。
+  zh-CN: 您仍可取消会议，所有受邀者都会收到取消通知。
   zh-TW: 你仍可取消會議，所有受邀者都會收到取消通知。
   ja-JP: 会議はまだキャンセルできます。招待された全員にキャンセルが届きます。
   ko-KR: 아직 회의를 취소할 수 있습니다. 초대된 모든 사람에게 취소 알림이 전송됩니다.
@@ -26904,7 +26904,7 @@ web.poll_final_org_title:
   fi-FI: Kutsut ovat matkalla.
   nb-NO: Invitasjonene er på vei.
   tr-TR: Davetler yolda.
-  zh-CN: 邀请已在路上。
+  zh-CN: 邀请正在发送中。
   zh-TW: 邀請已在路上。
   ja-JP: 招待を送信しています。
   ko-KR: 초대장을 보내는 중이에요.
@@ -26982,7 +26982,7 @@ web.poll_follow:
   fi-FI: Lähetä sähköpostia, kun muut äänestävät
   nb-NO: Send meg e-post når andre stemmer
   tr-TR: Başkaları oy verince e-posta gönder
-  zh-CN: 有人投票时给我发邮件
+  zh-CN: 有人投票时通过邮件通知我
   zh-TW: 有人投票時寄電子郵件給我
   ja-JP: 他の人が投票したらメールで通知
   ko-KR: 다른 사람이 투표하면 이메일 받기
@@ -27177,7 +27177,7 @@ web.poll_gate_signed_in_text:
   fi-FI: Olet kirjautunut tilillä {account}, mutta tili ei ole kutsulistalla. Käytä kutsusähköpostin henkilökohtaista linkkiä tai kirjaudu ulos ja käytä toista tiliä.
   nb-NO: Du er logget på som {account}, men den kontoen er ikke på invitasjonslisten. Bruk den personlige lenken fra invitasjonen, eller logg av og bruk en annen konto.
   tr-TR: "{account} olarak oturum açtınız, ancak bu hesap davet listesinde değil. Davet e-postanızdaki kişisel bağlantıyı kullanın veya oturumu kapatıp başka bir hesap kullanın."
-  zh-CN: 你已以 {account} 身份登录，但该账号不在邀请名单中。请使用邀请邮件中的个人链接，或退出登录后使用其他账号。
+  zh-CN: 您已以 {account} 身份登录，但该账户不在邀请名单中。请使用邀请邮件中的个人链接，或退出登录后使用其他账户。
   zh-TW: 你已以 {account} 身分登入，但此帳號不在邀請名單中。請使用邀請郵件中的個人連結，或登出後改用其他帳號。
   ja-JP: "{account} としてサインインしていますが、このアカウントは招待リストにありません。招待メールの個人用リンクを使うか、サインアウトして別のアカウントを使ってください。"
   ko-KR: "{account}(으)로 로그인되어 있지만 이 계정은 초대 목록에 없습니다. 초대 이메일의 개인 링크를 사용하거나, 로그아웃한 후 다른 계정을 사용하세요."
@@ -27372,7 +27372,7 @@ web.poll_grid_paint_hint:
   fi-FI: "Vedä maalataksesi lohkoja (kesto {duration}), tai liiku nuolinäppäimillä ja paina välilyöntiä; vaihto ja nuoli laajentaa. Ruudunlukijan käyttäjät voivat vaihtaa luetteloon näyttöasetuksista."
   nb-NO: "Dra for å male blokker på {duration}, eller flytt med piltastene og trykk på mellomrom; Shift med en pil utvider. Med skjermleser kan du bytte til listen under Visningsvalg."
   tr-TR: "{duration} uzunluğundaki blokları boyamak için sürükleyin ya da ok tuşlarıyla gezinip Boşluk'a basın; Shift ile ok seçimi genişletir. Ekran okuyucu kullanıyorsanız Görünüm seçeneklerinden listeye geçin."
-  zh-CN: "拖动以涂选每段{duration}的时间块，或用方向键移动并按空格键；按住 Shift 加方向键可扩展。使用屏幕阅读器时，可在显示选项中切换为列表。"
+  zh-CN: "拖动以涂选每段 {duration} 的时间块，或用方向键移动并按空格键；按住 Shift 加方向键可扩展。使用屏幕阅读器时，可在显示选项中切换为列表。"
   zh-TW: "拖曳以塗選每段 {duration} 的時間區塊，或用方向鍵移動並按空白鍵；按住 Shift 加方向鍵可延伸。使用螢幕閱讀器時，可在顯示選項中切換為清單。"
   ja-JP: "ドラッグして{duration}単位のブロックを塗るか、矢印キーで移動してスペースキーを押します。Shift と矢印キーで範囲を広げられます。スクリーンリーダーをお使いの場合は、表示オプションでリストに切り替えてください。"
   ko-KR: "드래그해서 {duration} 단위 블록을 칠하거나, 화살표 키로 이동한 뒤 스페이스를 누르세요. Shift와 화살표 키로 범위를 넓힐 수 있어요. 스크린 리더를 사용한다면 표시 옵션에서 목록으로 바꾸세요."
@@ -28230,7 +28230,7 @@ web.poll_inbox_text:
   fi-FI: Jos {email} äänesti tässä kyselyssä, viesti linkkeineen on matkalla. Siinä voi kestää muutaman minuutin; tarkista myös roskapostikansio.
   nb-NO: Hvis {email} stemte i denne avstemningen, er en melding med lenken din på vei. Det kan ta noen minutter; sjekk også søppelpostmappen.
   tr-TR: "{email} bu ankette oy verdiyse bağlantınızı içeren bir ileti yolda. Birkaç dakika sürebilir; spam klasörünüze de bakın."
-  zh-CN: 如果 {email} 在此投票中投过票，带有您链接的邮件已在路上。可能需要几分钟，也请查看垃圾邮件文件夹。
+  zh-CN: 如果 {email} 在此投票中投过票，包含您链接的邮件正在发送中。可能需要几分钟，也请留意垃圾邮件文件夹。
   zh-TW: 如果 {email} 在此投票中投過票，附有您連結的郵件已在路上。可能需要幾分鐘，也請查看垃圾郵件資料夾。
   ja-JP: "{email}がこの投票に投票していた場合、リンクを記載したメッセージを送信しています。届くまで数分かかることがあります。迷惑メールフォルダーもご確認ください。"
   ko-KR: "{email}이(가) 이 투표에 참여했다면 링크가 담긴 메시지를 보내는 중이에요. 몇 분 걸릴 수 있으니 스팸 폴더도 확인해 보세요."
@@ -30024,7 +30024,7 @@ web.poll_no_name:
   fi-FI: Ei vielä nimeä
   nb-NO: Ikke noe navn ennå
   tr-TR: Henüz ad yok
-  zh-CN: 尚无名字
+  zh-CN: 尚无姓名
   zh-TW: 尚無名字
   ja-JP: 名前未設定
   ko-KR: 아직 이름 없음
@@ -30063,7 +30063,7 @@ web.poll_no_open_times:
   fi-FI: Tässä kyselyssä ei ole vapaita aikoja.
   nb-NO: Det er ingen ledige tider i denne avstemningen.
   tr-TR: Bu ankette boş saat yok.
-  zh-CN: 此投票中没有空闲时间。
+  zh-CN: 此投票中没有可选时间。
   zh-TW: 此投票中沒有空閒時間。
   ja-JP: この投票には空いている日時がありません。
   ko-KR: 이 투표에는 선택할 수 있는 시간이 없어요.
@@ -30453,7 +30453,7 @@ web.poll_opt_final:
   fi-FI: Lähetä minulle lopullinen aika, vaikka en pääsisi
   nb-NO: Send meg det endelige tidspunktet, selv om jeg ikke kan komme
   tr-TR: Katılamasam bile bana son saati gönder
-  zh-CN: 即使我无法参加，也把最终时间发给我
+  zh-CN: 即使我无法参加，也请将最终时间发送给我
   zh-TW: 即使我無法參加，也將最終時間寄給我
   ja-JP: 参加できなくても最終的な日時を送信
   ko-KR: 참석하지 못하더라도 최종 시간 받기
@@ -30492,7 +30492,7 @@ web.poll_opt_follow:
   fi-FI: Lähetä sähköpostia, kun muut äänestävät tai kommentoivat
   nb-NO: Send meg e-post når andre stemmer eller kommenterer
   tr-TR: Başkaları oy verince veya yorum yapınca e-posta gönder
-  zh-CN: 有人投票或评论时给我发邮件
+  zh-CN: 有人投票或评论时通过邮件通知我
   zh-TW: 有人投票或留言時寄電子郵件給我
   ja-JP: 他の人が投票またはコメントしたらメールで通知
   ko-KR: 다른 사람이 투표하거나 댓글을 달면 이메일 받기
@@ -30804,7 +30804,7 @@ web.poll_org_now_closed:
   fi-FI: Kysely suljettiin sillä välin, joten sivu päivitettiin.
   nb-NO: Avstemningen ble lukket i mellomtiden, så siden ble oppdatert.
   tr-TR: Anket bu arada kapatıldı, bu yüzden sayfa yenilendi.
-  zh-CN: 投票在此期间已关闭，因此页面已刷新。
+  zh-CN: 投票在此期间已结束，因此页面已刷新。
   zh-TW: 投票在此期間已關閉，因此頁面已重新整理。
   ja-JP: この投票はその間に締め切られたため、ページを更新しました。
   ko-KR: 그사이 투표가 마감되어 페이지를 새로 고쳤습니다.
@@ -32522,7 +32522,7 @@ web.poll_reopen_deadline:
   fi-FI: Määräaika on umpeutunut. Siirrä ensin määräaikaa ja avaa kysely sitten uudelleen.
   nb-NO: Fristen er passert. Flytt fristen først, og åpne deretter avstemningen igjen.
   tr-TR: Son tarih geçti. Önce son tarihi değiştirin, ardından anketi yeniden açın.
-  zh-CN: 截止时间已过。请先调整截止时间，再重新开启投票。
+  zh-CN: 截止时间已过。请先调整截止时间，再重新开放投票。
   zh-TW: 截止時間已過。請先調整截止時間，再重新開啟投票。
   ja-JP: 締め切りが過ぎています。先に締め切りを変更してから、投票を再開してください。
   ko-KR: 마감일이 지났습니다. 먼저 마감일을 옮긴 뒤 투표를 다시 여세요.
@@ -33459,7 +33459,7 @@ web.poll_saved_email_only:
   fi-FI: "Lähetimme yksityisen linkin osoitteeseen {email}; voit muuttaa vastaustasi myöhemmin sen avulla."
   nb-NO: "Vi har sendt en privat lenke til {email}; bruk den for å endre svaret ditt senere."
   tr-TR: "{email} adresine özel bir bağlantı gönderdik; yanıtınızı daha sonra değiştirmek için kullanın."
-  zh-CN: "我们已向 {email} 发送私人链接，之后可用它更改你的回答。"
+  zh-CN: "我们已向 {email} 发送私密链接，之后可用它更改您的回答。"
   zh-TW: "我們已向 {email} 傳送私人連結，之後可用它變更你的回覆。"
   ja-JP: "{email} にプライベートリンクを送信しました。後で回答を変更するときに使ってください。"
   ko-KR: "{email}(으)로 비공개 링크를 보냈습니다. 나중에 답변을 변경할 때 사용하세요."
@@ -33615,7 +33615,7 @@ web.poll_saved_no_edit:
   fi-FI: "Tämä selain ei muista sitä, joten et voi muuttaa vastaustasi myöhemmin."
   nb-NO: "Denne nettleseren husker det ikke, så du kan ikke endre svaret senere."
   tr-TR: "Bu tarayıcı yanıtınızı hatırlamayacak, bu nedenle daha sonra değiştiremezsiniz."
-  zh-CN: "此浏览器不会记住它，因此你之后无法更改回答。"
+  zh-CN: "此浏览器不会记住此次投票，因此您之后无法更改回答。"
   zh-TW: "此瀏覽器不會記住它，因此你之後無法變更回覆。"
   ja-JP: "このブラウザーには保存されないため、後で回答を変更できません。"
   ko-KR: "이 브라우저에 저장되지 않으므로 나중에 답변을 변경할 수 없습니다."
@@ -34083,7 +34083,7 @@ web.poll_share_invited:
   fi-FI: Vain kutsutut voivat äänestää. Järjestäjän on lisättävä jokainen, jolle jaat tämän.
   nb-NO: Bare inviterte kan stemme. Arrangøren må legge til alle du deler den med.
   tr-TR: Yalnızca davet edilenler oy verebilir. Paylaştığınız herkesi düzenleyenin eklemesi gerekir.
-  zh-CN: 只有受邀人员可以投票。组织者必须添加您分享给的每个人。
+  zh-CN: 只有受邀人员可以投票。您分享的对象须由组织者添加后才能参与。
   zh-TW: 只有受邀人員可以投票。主辦人必須新增您分享給的每個人。
   ja-JP: 投票できるのは招待された人のみです。共有した相手は主催者が追加する必要があります。
   ko-KR: 초대받은 사람만 투표할 수 있어요. 공유한 사람은 주최자가 추가해야 해요.
@@ -34512,7 +34512,7 @@ web.poll_st_no_email:
   fi-FI: "Ei sähköpostia"
   nb-NO: "Ingen e-post"
   tr-TR: "E-posta yok"
-  zh-CN: "无邮件"
+  zh-CN: "无邮箱"
   zh-TW: "無郵件"
   ja-JP: "メールなし"
   ko-KR: "이메일 없음"
@@ -35292,7 +35292,7 @@ web.poll_step_who:
   fi-FI: Ketä kutsutaan
   nb-NO: Hvem skal inviteres
   tr-TR: Kimi davet edeceksiniz
-  zh-CN: 邀请谁
+  zh-CN: 邀请对象
   zh-TW: 邀請誰
   ja-JP: 招待する人
   ko-KR: 초대할 사람
@@ -35916,7 +35916,7 @@ web.poll_unconfirmed_note:
   fi-FI: Vahvistamattomat äänet hylätään jonkin ajan kuluttua.
   nb-NO: Ubekreftede stemmer forkastes etter en stund.
   tr-TR: Onaylanmayan oylar bir süre sonra silinir.
-  zh-CN: 未确认的投票会在一段时间后被丢弃。
+  zh-CN: 未确认的投票将在一段时间后自动删除。
   zh-TW: 未確認的投票會在一段時間後被捨棄。
   ja-JP: 未確認の投票は一定時間後に破棄されます。
   ko-KR: 확인되지 않은 투표는 일정 시간이 지나면 삭제돼요.
@@ -35994,7 +35994,7 @@ web.poll_unfollow:
   fi-FI: Lopeta ääniä koskevat sähköpostit
   nb-NO: Slutt å sende meg e-post om stemmer
   tr-TR: Oylarla ilgili e-posta göndermeyi durdur
-  zh-CN: 不再给我发投票邮件
+  zh-CN: 停止接收投票动态邮件
   zh-TW: 不要再寄投票郵件給我
   ja-JP: 投票のメール通知を停止
   ko-KR: 투표 알림 이메일 받지 않기
@@ -36150,7 +36150,7 @@ web.poll_unsubscribe_forbidden:
   fi-FI: Lopeta kaikki kyselyviestit käyttämällä linkkiä jossakin lähettämässämme sähköpostissa.
   nb-NO: For å stoppe alle e-poster om avstemninger, bruk lenken i en av e-postene vi har sendt deg.
   tr-TR: Tüm anket e-postalarını durdurmak için size gönderdiğimiz e-postalardan birindeki bağlantıyı kullanın.
-  zh-CN: 要停止接收所有投票邮件，请使用我们发给你的任意一封邮件中的链接。
+  zh-CN: 要停止接收所有投票邮件，请使用我们发送给您的任意一封邮件中的链接。
   zh-TW: 若要停止接收所有投票郵件，請使用我們寄給你的任一封郵件中的連結。
   ja-JP: すべての投票メールを停止するには、お送りしたメールのいずれかにあるリンクを使用してください。
   ko-KR: 모든 투표 이메일을 중지하려면 보내 드린 이메일 중 하나에 있는 링크를 사용하세요.
@@ -36228,7 +36228,7 @@ web.poll_unsubscribed_title:
   fi-FI: Et saa täältä kyselysähköposteja
   nb-NO: Du får ikke avstemnings-e-post herfra
   tr-TR: Buradan anket e-postası almayacaksınız
-  zh-CN: 您将不再收到此处的投票邮件
+  zh-CN: 您将不再收到来自此服务器的投票邮件
   zh-TW: 您將不再收到此處的投票郵件
   ja-JP: ここからの投票メールは届きません
   ko-KR: 이곳의 투표 이메일을 받지 않아요
@@ -38490,7 +38490,7 @@ web.rsvp_show_less:
   fi-FI: Näytä vähemmän
   nb-NO: Vis mindre
   tr-TR: Daha az göster
-  zh-CN: 显示更少
+  zh-CN: 收起
   zh-TW: 顯示較少
   ja-JP: 一部を表示
   ko-KR: 간략히 보기
@@ -38529,7 +38529,7 @@ web.rsvp_show_more:
   fi-FI: Näytä enemmän
   nb-NO: Vis mer
   tr-TR: Daha fazla göster
-  zh-CN: 显示更多
+  zh-CN: 展开
   zh-TW: 顯示更多
   ja-JP: もっと見る
   ko-KR: 더 보기
@@ -38685,7 +38685,7 @@ web.rsvp_updated:
   fi-FI: Päivitetty kutsu
   nb-NO: Oppdatert invitasjon
   tr-TR: Güncellenmiş davet
-  zh-CN: 更新的邀请
+  zh-CN: 已更新的邀请
   zh-TW: 已更新的邀請
   ja-JP: 更新された招待
   ko-KR: 업데이트된 초대
@@ -38802,7 +38802,7 @@ web.signed_out_heading:
   fi-FI: Olet kirjautunut ulos
   nb-NO: Du er logget ut
   tr-TR: Oturumunuz kapatıldı
-  zh-CN: 你已退出登录
+  zh-CN: 您已退出登录
   zh-TW: 你已登出
   ja-JP: サインアウトしました
   ko-KR: 로그아웃되었습니다
@@ -38841,7 +38841,7 @@ web.signed_out_text:
   fi-FI: Voit sulkea tämän ikkunan.
   nb-NO: Du kan lukke dette vinduet.
   tr-TR: Bu pencereyi kapatabilirsiniz.
-  zh-CN: 你可以关闭此窗口。
+  zh-CN: 您可以关闭此窗口。
   zh-TW: 你可以關閉此視窗。
   ja-JP: このウィンドウは閉じてかまいません。
   ko-KR: 이 창을 닫아도 됩니다.
@@ -39074,7 +39074,7 @@ scheduling.booking_requested_text:
   fi-FI: "{name} vahvistaa pyyntösi. Saat sähköpostin, kun hän vastaa."
   nb-NO: "{name} bekrefter forespørselen din. Du får en e-post når du har fått svar."
   tr-TR: "{name} talebinizi onaylayacak. Yanıt verdiğinde bir e-posta alacaksınız."
-  zh-CN: "{name} 将确认您的请求，对方回复后您会收到电子邮件。"
+  zh-CN: "{name} 将确认您的请求，对方回复后您会收到邮件通知。"
   zh-TW: "{name} 將確認您的請求，對方回覆後您會收到電子郵件。"
   ja-JP: "{name} がリクエストを確認します。返答があり次第、メールでお知らせします。"
   ko-KR: "{name}님이 요청을 확인할 예정입니다. 응답이 오면 이메일로 알려 드립니다."
@@ -39568,7 +39568,7 @@ scheduling.booking_rescheduled_header:
   fi-FI: "Varauksesi on siirretty uuteen aikaan"
   nb-NO: "Bookingen din er flyttet til et nytt tidspunkt"
   tr-TR: "Rezervasyonunuz yeni bir saate taşındı"
-  zh-CN: "您的预约已改到新的时间"
+  zh-CN: "您的预约已改期至新时间"
   zh-TW: "您的預約已改到新的時間"
   ja-JP: "ご予約の日時が変更されました"
   ko-KR: "예약이 새로운 시간으로 변경되었습니다"
@@ -39606,7 +39606,7 @@ scheduling.booking_reschedule_request_subject:
   fi-FI: "Valitse uusi aika: {title}"
   nb-NO: "Velg et nytt tidspunkt: {title}"
   tr-TR: "Lütfen yeni bir saat seçin: {title}"
-  zh-CN: "请选择新的时间：{title}"
+  zh-CN: "请选择新时间：{title}"
   zh-TW: "請選擇新的時間：{title}"
   ja-JP: "新しい日時をお選びください：{title}"
   ko-KR: "새 시간을 선택해 주세요: {title}"
@@ -39644,7 +39644,7 @@ scheduling.booking_reschedule_request_header:
   fi-FI: "{name} pyysi sinua valitsemaan uuden ajan"
   nb-NO: "{name} har bedt deg velge et nytt tidspunkt"
   tr-TR: "{name} yeni bir saat seçmenizi istedi"
-  zh-CN: "{name} 请您选择新的时间"
+  zh-CN: "{name} 请您选择新时间"
   zh-TW: "{name} 請您選擇新的時間"
   ja-JP: "{name} から新しい日時の選択をお願いしています"
   ko-KR: "{name}님이 새 시간을 선택해 달라고 요청했습니다"
@@ -40328,7 +40328,7 @@ scheduling.host_rescheduled_header:
   fi-FI: "Varaus on siirretty uuteen aikaan"
   nb-NO: "En booking er flyttet til et nytt tidspunkt"
   tr-TR: "Bir rezervasyon yeni bir saate taşındı"
-  zh-CN: "有一个预约已改到新的时间"
+  zh-CN: "有一个预约已改期至新时间"
   zh-TW: "有一筆預約已改到新的時間"
   ja-JP: "予約の日時が変更されました"
   ko-KR: "예약이 새로운 시간으로 변경되었습니다"
@@ -40860,7 +40860,7 @@ scheduling.label_guests:
   fi-FI: "Vieraat"
   nb-NO: "Gjester"
   tr-TR: "Konuklar"
-  zh-CN: "访客"
+  zh-CN: "来宾"
   zh-TW: "來賓"
   ja-JP: "ゲスト"
   ko-KR: "게스트"
@@ -41658,7 +41658,7 @@ scheduling.poll_reminder_subject:
   fi-FI: "Muistutus: vastaa kyselyyn {title}"
   nb-NO: "Påminnelse: vennligst svar på {title}"
   tr-TR: "Hatırlatma: lütfen {title} anketini yanıtlayın"
-  zh-CN: "提醒：请回答 {title}"
+  zh-CN: "提醒：请回复 {title}"
   zh-TW: "提醒：請回答 {title}"
   ja-JP: "リマインダー：{title} にご回答ください"
   ko-KR: "알림: {title}에 응답해 주세요"
@@ -41810,7 +41810,7 @@ scheduling.poll_closed_subject:
   fi-FI: "Kysely suljettu: {title}"
   nb-NO: "Avstemning stengt: {title}"
   tr-TR: "Anket kapatıldı: {title}"
-  zh-CN: "投票已关闭：{title}"
+  zh-CN: "投票已结束：{title}"
   zh-TW: "投票已關閉：{title}"
   ja-JP: "投票が終了しました：{title}"
   ko-KR: "투표 마감: {title}"
@@ -41848,7 +41848,7 @@ scheduling.poll_closed_header:
   fi-FI: "Tämä kysely on suljettu"
   nb-NO: "Denne avstemningen er stengt"
   tr-TR: "Bu anket kapatıldı"
-  zh-CN: "此投票已关闭"
+  zh-CN: "此投票已结束"
   zh-TW: "此投票已關閉"
   ja-JP: "この投票は終了しました"
   ko-KR: "이 투표는 마감되었습니다"
@@ -42038,7 +42038,7 @@ scheduling.poll_vote_subject:
   fi-FI: "Uusi vastaus kyselyyn {title}"
   nb-NO: "Nytt svar på {title}"
   tr-TR: "{title} için yeni yanıt"
-  zh-CN: "{title} 有新回答"
+  zh-CN: "{title} 有新回复"
   zh-TW: "{title} 有新回答"
   ja-JP: "{title} に新しい回答があります"
   ko-KR: "{title}에 새 응답이 있습니다"
@@ -42076,7 +42076,7 @@ scheduling.poll_vote_header:
   fi-FI: "{name} vastasi kyselyysi"
   nb-NO: "{name} har svart på avstemningen din"
   tr-TR: "{name} anketinizi yanıtladı"
-  zh-CN: "{name} 回答了您的投票"
+  zh-CN: "{name} 回复了您的投票"
   zh-TW: "{name} 回答了您的投票"
   ja-JP: "{name} があなたの投票に回答しました"
   ko-KR: "{name}님이 투표에 응답했습니다"
@@ -42114,7 +42114,7 @@ scheduling.poll_vote_header_someone:
   fi-FI: "Joku vastasi kyselyysi"
   nb-NO: "Noen har svart på avstemningen din"
   tr-TR: "Birisi anketinizi yanıtladı"
-  zh-CN: "有人回答了您的投票"
+  zh-CN: "有人回复了您的投票"
   zh-TW: "有人回答了您的投票"
   ja-JP: "誰かがあなたの投票に回答しました"
   ko-KR: "누군가 투표에 응답했습니다"
@@ -42684,7 +42684,7 @@ scheduling.label_answered:
   fi-FI: "Vastanneet"
   nb-NO: "Besvart av"
   tr-TR: "Yanıtlayanlar"
-  zh-CN: "回答者"
+  zh-CN: "回复人"
   zh-TW: "回答者"
   ja-JP: "回答者"
   ko-KR: "응답자"

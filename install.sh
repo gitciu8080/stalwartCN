@@ -7,12 +7,12 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
 #
 
-# Stalwart install script -- based on the rustup installation script.
+# Stalwart 安装脚本 —— 基于 rustup 安装脚本修改。
 
 set -e
 set -u
 
-readonly BASE_URL="https://github.com/stalwartlabs/stalwart/releases/latest/download"
+readonly BASE_URL="${STALWART_BASE_URL:-https://github.com/gitciu8080/stalwartCN/releases/latest/download}"
 
 main() {
     local _arg
@@ -37,19 +37,19 @@ main() {
     need_cmd mv
     need_cmd hostname
 
-    # Require root
+    # 需要 root 权限
     if [ "$(id -u)" -ne 0 ]; then
-        err "❌ Install failed: This program needs to run as root."
+        err "❌ 安装失败：此程序需要以 root 身份运行。"
     fi
 
-    # Detect OS
+    # 检测操作系统
     local _os _uname _account
     _uname="$(uname)"
     case "$_uname" in
         Linux)   _os="linux"; _account="stalwart" ;;
         Darwin)  _os="macos"; _account="_stalwart" ;;
         FreeBSD) _os="freebsd"; _account="stalwart" ;;
-        *)       err "❌ Install failed: Unsupported OS: $_uname" ;;
+        *)       err "❌ 安装失败：不支持的操作系统：$_uname" ;;
     esac
 
     if [ "$_os" = "linux" ]; then
@@ -60,18 +60,18 @@ main() {
             local _dep
             for _dep in start-stop-daemon update-rc.d service; do
                 if ! check_cmd "$_dep"; then
-                    err "❌ Install failed: systemd not found and '$_dep' is missing (Debian: install 'init-system-helpers' and 'sysvinit-utils'). Use a Debian-style init.d system or the Docker image."
+                    err "❌ 安装失败：未找到 systemd 且缺少 '$_dep'（Debian 请安装 'init-system-helpers' 和 'sysvinit-utils'）。请使用 Debian 风格的 init.d 系统或 Docker 镜像。"
                 fi
             done
             for _dep in /etc/init.d /lib/lsb/init-functions /lib/init/vars.sh; do
                 if [ ! -e "$_dep" ]; then
-                    err "❌ Install failed: systemd not found and '$_dep' is missing (Debian: install 'initscripts' and 'sysvinit-utils'). Use a Debian-style init.d system or the Docker image."
+                    err "❌ 安装失败：未找到 systemd 且缺少 '$_dep'（Debian 请安装 'initscripts' 和 'sysvinit-utils'）。请使用 Debian 风格的 init.d 系统或 Docker 镜像。"
                 fi
             done
         fi
     fi
 
-    # Parse arguments
+    # 解析命令行参数
     local _prefix=""
     while [ $# -gt 0 ]; do
         case "$1" in
@@ -80,11 +80,11 @@ main() {
                 exit 0
                 ;;
             --*|-*)
-                err "❌ Unknown flag: $1 (try --help)"
+                err "❌ 未知参数：$1（请尝试 --help）"
                 ;;
             *)
                 if [ -n "$_prefix" ]; then
-                    err "❌ Only one prefix argument is allowed, got: $_prefix $1"
+                    err "❌ 只允许指定一个安装前缀参数，当前传入：$_prefix $1"
                 fi
                 _prefix="$1"
                 ;;
@@ -92,14 +92,14 @@ main() {
         shift
     done
 
-    # Derive install paths — FHS by default, self-contained under a custom prefix
+    # 计算安装路径 —— 默认遵循 FHS 标准，指定自定义前缀时采用独立目录布局
     local _bin_dir _bin_file _conf_dir _log_dir _data_dir _env_file _config_file
     if [ -z "$_prefix" ]; then
         _bin_dir="/usr/local/bin"
         _log_dir="/var/log/stalwart"
         if [ "$_os" = "freebsd" ]; then
-            # hier(7): third-party config lives under /usr/local/etc,
-            # variable data under /var/db
+            # hier(7)：第三方配置位于 /usr/local/etc，
+            # 可变数据位于 /var/db
             _conf_dir="/usr/local/etc/stalwart"
             _data_dir="/var/db/stalwart"
         else
@@ -121,29 +121,29 @@ main() {
         _upgrade="1"
     fi
 
-    # Detect architecture
+    # 检测系统架构
     get_architecture || return 1
     local _arch="$RETVAL"
     assert_nz "$_arch" "arch"
 
-    # Download and install the binary
-    say "⏳ Downloading stalwart for ${_arch}..."
+    # 下载并安装二进制文件
+    say "⏳ 正在下载适用于 ${_arch} 的 Stalwart..."
     local _tmp _tar
     _tmp="$(mktemp -d)"
     _tar="${_tmp}/stalwart.tar.gz"
     ensure downloader "${BASE_URL}/stalwart-${_arch}.tar.gz" "$_tar" "$_arch"
     ensure downloader "${BASE_URL}/stalwart-${_arch}.tar.gz.sha256" "${_tar}.sha256" "$_arch" \
-        "❌ Install failed: checksum file for stalwart-${_arch}.tar.gz is missing from the release."
+        "❌ 安装失败：发布版本中缺少 stalwart-${_arch}.tar.gz 的校验和文件。"
     if ! verify_sha256 "$_tar" "${_tar}.sha256" "stalwart-${_arch}.tar.gz"; then
         ignore rm -rf "$_tmp"
         exit 1
     fi
     ensure tar zxf "$_tar" -C "$_tmp"
 
-    # Create service account
+    # 创建服务账户
     create_account "$_os" "$_account"
 
-    # Create directories
+    # 创建目录
     ensure mkdir -p "$_bin_dir" "$_conf_dir" "$_log_dir" "$_data_dir"
 
     ensure cp "${_tmp}/stalwart" "${_bin_file}.new"
@@ -151,21 +151,21 @@ main() {
     ensure mv -f "${_bin_file}.new" "$_bin_file"
     ensure rm -rf "$_tmp"
 
-    # Create env file if absent (preserve user edits on reinstall)
+    # 若环境变量文件不存在则创建（重新安装时保留用户修改）
     if [ ! -e "$_env_file" ]; then
-        say "📝 Writing env file at ${_env_file}..."
+        say "📝 正在写入环境变量文件 ${_env_file}..."
         write_env_file "$_env_file"
     fi
 
-    # Ownership and permissions
-    say "🔐 Setting permissions..."
+    # 设置所有权和权限
+    say "🔐 正在设置权限..."
     ensure chown "${_account}:${_account}" "$_conf_dir" "$_log_dir" "$_data_dir"
     ensure chmod 0750 "$_conf_dir" "$_log_dir" "$_data_dir"
     ensure chown "root:${_account}" "$_env_file"
     ensure chmod 0640 "$_env_file"
 
-    # Install and start the service
-    say "🚀 Starting service..."
+    # 安装并启动服务
+    say "🚀 正在启动服务..."
     local _service_type=""
     case "$_os" in
         linux)
@@ -187,25 +187,25 @@ main() {
             ;;
     esac
 
-    # Completion message
+    # 完成提示信息
     local _host _port
     _host="$(hostname -f 2>/dev/null || hostname)"
     _port="$(sed -n 's/^STALWART_RECOVERY_MODE_PORT=\([0-9][0-9]*\).*/\1/p' "$_env_file" 2>/dev/null | tail -n 1)"
     say ""
     if [ -n "$_upgrade" ]; then
-        say "🎉 Upgrade complete! The service was restarted with the new binary."
+        say "🎉 升级完成！服务已使用新的二进制文件重启。"
         say ""
         if [ "$_service_type" = "systemd" ]; then
             say_systemd_paths
         fi
         return 0
     fi
-    say "🎉 Installation complete!"
+    say "🎉 安装完成！"
     say ""
-    say "Stalwart is running in bootstrap mode. A temporary administrator"
-    say "password was generated at startup and printed to the service logs."
+    say "Stalwart 当前正以引导模式（bootstrap mode）运行。启动时已生成临时管理员"
+    say "密码并输出到了服务日志中。"
     say ""
-    say "👉 To find the password, inspect the service logs:"
+    say "👉 如需查找该密码，请查看服务日志："
     case "$_service_type" in
         systemd)
             say "     journalctl -u stalwart -n 200 | grep -A8 'bootstrap mode'"
@@ -221,10 +221,10 @@ main() {
             ;;
     esac
     say ""
-    say "   Or set STALWART_RECOVERY_ADMIN=admin:<password> in"
-    say "   ${_env_file} and restart the service to pin a credential."
+    say "   或者在 ${_env_file} 中设置 STALWART_RECOVERY_ADMIN=admin:<password>"
+    say "   并重启服务，以指定固定的管理员凭据。"
     say ""
-    say "   Finish setup at: http://${_host}:${_port:-8080}/admin"
+    say "   请访问以下地址完成初始化配置：http://${_host}:${_port:-8080}/admin"
     say ""
     if [ "$_service_type" = "systemd" ]; then
         say_systemd_paths
@@ -235,61 +235,59 @@ main() {
 
 print_usage() {
     cat <<'EOF'
-Usage: install.sh [PREFIX]
+用法：install.sh [PREFIX]
 
-Install Stalwart into standard FHS paths or under a custom prefix.
+将 Stalwart 安装到标准 FHS 路径或指定的自定义前缀目录下。
 
-Options:
-  -h, --help  Show this help.
+选项：
+  -h, --help  显示此帮助信息。
 
-With no PREFIX, Stalwart is installed under standard FHS paths:
-  binary   /usr/local/bin/stalwart
-  config   /etc/stalwart/config.json      (/usr/local/etc/stalwart/config.json on FreeBSD)
-  env      /etc/stalwart/stalwart.env     (/usr/local/etc/stalwart/stalwart.env on FreeBSD)
-  logs     /var/log/stalwart/
-  data     /var/lib/stalwart/             (/var/db/stalwart on FreeBSD)
+未指定 PREFIX 时，Stalwart 将安装到标准 FHS 路径：
+  二进制文件  /usr/local/bin/stalwart
+  配置文件    /etc/stalwart/config.json      （FreeBSD 为 /usr/local/etc/stalwart/config.json）
+  环境变量    /etc/stalwart/stalwart.env     （FreeBSD 为 /usr/local/etc/stalwart/stalwart.env）
+  日志目录    /var/log/stalwart/
+  数据目录    /var/lib/stalwart/             （FreeBSD 为 /var/db/stalwart）
 
-When PREFIX is provided, a self-contained layout is used instead:
-  binary   $PREFIX/bin/stalwart
-  config   $PREFIX/etc/config.json
-  env      $PREFIX/etc/stalwart.env
-  logs     $PREFIX/logs/
-  data     $PREFIX/data/
+指定 PREFIX 时，将使用独立的目录布局：
+  二进制文件  $PREFIX/bin/stalwart
+  配置文件    $PREFIX/etc/config.json
+  环境变量    $PREFIX/etc/stalwart.env
+  日志目录    $PREFIX/logs/
+  数据目录    $PREFIX/data/
 EOF
 }
 
 write_env_file() {
     cat > "$1" <<'EOF'
-# Environment variables for the Stalwart service.
-# Uncomment and edit an entry to override its default.
+# Stalwart 服务的环境变量配置。
+# 取消注释并修改对应项以覆盖默认值。
 
-# Override the hostname used in HTTP responses
+# 覆盖 HTTP 响应中使用的主机名
 #STALWART_HOSTNAME=mail.example.com
 
-# Override the public base URL published in OAuth, OIDC, and JMAP discovery
-# documents. Accepts scheme, host and optional port; serving Stalwart under a
-# path prefix is not supported.
+# 覆盖 OAuth、OIDC 和 JMAP 发现文档中发布的公开基础 URL。
+# 仅支持协议、主机名和可选端口；不支持在路径前缀下部署 Stalwart。
 #STALWART_PUBLIC_URL=https://mail.example.com
 
-# Enable bootstrap / recovery mode on startup. Accepted: 1, true. Default: false.
+# 启动时启用引导 / 恢复模式。可选值：1、true。默认值：false。
 #STALWART_RECOVERY_MODE=true
 
-# Log level while in recovery mode. Default: info.
+# 恢复模式下的日志级别。默认值：info。
 #STALWART_RECOVERY_MODE_LOG_LEVEL=debug
 
-# HTTP port used in recovery mode. Default: 8080.
+# 恢复模式下使用的 HTTP 端口。默认值：8080。
 #STALWART_RECOVERY_MODE_PORT=9090
 
-# Fixed administrator credentials — format: username:password
-# Default: a temporary random password is generated and printed to the logs.
+# 固定的管理员凭据 —— 格式：username:password
+# 默认值：生成临时随机密码并输出到日志中。
 #STALWART_RECOVERY_ADMIN=admin:changeme
 
-# Cluster role assigned to this node. Must match a role name defined in the
-# cluster registry. Leave unset for a standalone (non-clustered) deployment.
+# 分配给此节点的集群角色。必须与集群注册表中定义的角色名称匹配。
+# 单节点（非集群）部署请保持未设置。
 #STALWART_ROLE=primary
 
-# Push-notification shard this node is responsible for, when running in a
-# cluster.
+# 在集群中运行时，此节点负责的推送通知分片（push-notification shard）。
 #STALWART_PUSH_SHARD=1
 EOF
 }
@@ -300,7 +298,7 @@ create_account() {
     if id -u "$_account" > /dev/null 2>&1; then
         return 0
     fi
-    say "🖥️  Creating '${_account}' account..."
+    say "🖥️  正在创建 '${_account}' 账户..."
     if [ "$_os" = "macos" ]; then
         local _last_uid _last_gid _uid _gid
         _last_uid="$(dscacheutil -q user | grep uid | awk '{print $2}' | sort -n | tail -n 1)"
@@ -353,11 +351,11 @@ config_store_dir() {
 }
 
 say_systemd_paths() {
-    say "The service can only write to the paths listed in ReadWritePaths"
-    say "of /etc/systemd/system/stalwart.service. If the data store, blob"
-    say "store or backups live elsewhere, add them with a drop-in:"
+    say "该服务仅可写入 /etc/systemd/system/stalwart.service 中"
+    say "ReadWritePaths 列出的路径。如果数据存储、对象存储或备份"
+    say "位于其他位置，请通过 drop-in 配置将其添加："
     say "     sudo systemctl edit stalwart.service"
-    say "Other direct edits to the unit file are replaced on upgrade."
+    say "直接修改单元文件的其他更改将在升级时被覆盖。"
     say ""
 }
 
@@ -583,13 +581,13 @@ create_service_macos() {
     local _bin="$1" _config="$2" _env="$3" _user="$4"
     local _plist="/Library/LaunchDaemons/stalwart.plist"
 
-    # Remove any legacy LaunchDaemons from a prior install
+    # 移除之前安装遗留的 LaunchDaemons
     if [ -f "$_plist" ]; then
         launchctl bootout system/ "$_plist" 2>/dev/null || true
         rm -f "$_plist"
     fi
 
-    # launchd has no EnvironmentFile equivalent — wrap with sh to source the env file
+    # launchd 没有与 EnvironmentFile 等价的配置 —— 使用 sh 包装以加载环境变量文件
     cat > "$_plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN"
@@ -704,7 +702,7 @@ get_architecture() {
     fi
 
     if [ "$_ostype" = Darwin ] && [ "$_cputype" = i386 ]; then
-        # Darwin `uname -m` lies
+        # Darwin 下的 `uname -m` 可能不准确
         if sysctl hw.optional.x86_64 | grep -q ': 1'; then
             _cputype=x86_64
         fi
@@ -717,18 +715,16 @@ get_architecture() {
     fi
 
     if [ "$_ostype" = SunOS ]; then
-        # Both Solaris and illumos presently announce as "SunOS" in "uname -s"
-        # so use "uname -o" to disambiguate.  We use the full path to the
-        # system uname in case the user has coreutils uname first in PATH,
-        # which has historically sometimes printed the wrong value here.
+        # Solaris 和 illumos 目前在 "uname -s" 中都会返回 "SunOS"，
+        # 因此使用 "uname -o" 来区分。这里使用系统 uname 的完整路径，
+        # 以防用户在 PATH 中优先配置了 coreutils 的 uname（历史上它有时会返回错误的值）。
         if [ "$(/usr/bin/uname -o)" = illumos ]; then
             _ostype=illumos
         fi
 
-        # illumos systems have multi-arch userlands, and "uname -m" reports the
-        # machine hardware name; e.g., "i86pc" on both 32- and 64-bit x86
-        # systems.  Check for the native (widest) instruction set on the
-        # running kernel:
+        # illumos 系统具有多架构用户态，"uname -m" 返回的是机器硬件名称，
+        # 例如在 32 位和 64 位 x86 系统上都会返回 "i86pc"。
+        # 检查当前运行内核支持的原生（最宽）指令集：
         if [ "$_cputype" = i86pc ]; then
             _cputype="$(isainfo -n)"
         fi
@@ -771,7 +767,7 @@ get_architecture() {
             ;;
 
         *)
-            err "unrecognized OS type: $_ostype"
+            err "无法识别的操作系统类型：$_ostype"
             ;;
 
     esac
@@ -821,7 +817,7 @@ get_architecture() {
 
         mips64)
             if [ "$_bitness" -eq 64 ]; then
-                # only n64 ABI is supported for now
+                # 目前仅支持 n64 ABI
                 _ostype="${_ostype}abi64"
                 _cputype=$(get_endianness mips64 '' el)
             fi
@@ -846,26 +842,25 @@ get_architecture() {
             _cputype=riscv64gc
             ;;
         *)
-            err "unknown CPU type: $_cputype"
+            err "未知的 CPU 类型：$_cputype"
 
     esac
 
-    # Detect 64-bit linux with 32-bit userland
+    # 检测运行 32 位用户态的 64 位 Linux
     if [ "${_ostype}" = unknown-linux-gnu ] && [ "${_bitness}" -eq 32 ]; then
         case $_cputype in
             x86_64)
                 if [ -n "${RUSTUP_CPUTYPE:-}" ]; then
                     _cputype="$RUSTUP_CPUTYPE"
                 else {
-                    # 32-bit executable for amd64 = x32
+                    # amd64 架构下的 32 位可执行文件 = x32
                     if is_host_amd64_elf; then {
-                         echo "This host is running an x32 userland; as it stands, x32 support is poor," 1>&2
-                         echo "and there isn't a native toolchain -- you will have to install" 1>&2
-                         echo "multiarch compatibility with i686 and/or amd64, then select one" 1>&2
-                         echo "by re-running this script with the RUSTUP_CPUTYPE environment variable" 1>&2
-                         echo "set to i686 or x86_64, respectively." 1>&2
+                         echo "当前主机运行的是 x32 用户态；目前对 x32 的支持较差，" 1>&2
+                         echo "且没有原生工具链 —— 您需要安装 i686 和/或 amd64 的多架构兼容支持，" 1>&2
+                         echo "然后将环境变量 RUSTUP_CPUTYPE 分别设置为 i686 或 x86_64 后" 1>&2
+                         echo "重新运行此脚本以选择其一。" 1>&2
                          echo 1>&2
-                         echo "You will be able to add an x32 target after installation by running" 1>&2
+                         echo "安装完成后，您可以通过运行以下命令添加 x32 目标：" 1>&2
                          echo "  rustup target add x86_64-unknown-linux-gnux32" 1>&2
                          exit 1
                     }; else
@@ -888,17 +883,16 @@ get_architecture() {
                 fi
                 ;;
             riscv64gc)
-                err "riscv64 with 32-bit userland unsupported"
+                err "不支持运行 32 位用户态的 riscv64"
                 ;;
         esac
     fi
 
-    # Detect armv7 but without the CPU features Rust needs in that build,
-    # and fall back to arm.
-    # See https://github.com/rust-lang/rustup.rs/issues/587.
+    # 检测缺少 Rust 构建所需 CPU 特性的 armv7，并回退到 arm。
+    # 参见 https://github.com/rust-lang/rustup.rs/issues/587。
     if [ "$_ostype" = "unknown-linux-gnueabihf" ] && [ "$_cputype" = armv7 ]; then
         if ensure grep '^Features' /proc/cpuinfo | grep -q -v neon; then
-            # At least one processor does not have NEON.
+            # 至少有一个处理器不支持 NEON。
             _cputype=arm
         fi
     fi
@@ -909,21 +903,20 @@ get_architecture() {
 }
 
 check_proc() {
-    # Check for /proc by looking for the /proc/self/exe link
-    # This is only run on Linux
+    # 通过检查 /proc/self/exe 符号链接来确认 /proc 是否可用
+    # 此函数仅在 Linux 上运行
     if ! test -L /proc/self/exe ; then
-        err "fatal: Unable to find /proc/self/exe.  Is /proc mounted?  Installation cannot proceed without /proc."
+        err "致命错误：无法找到 /proc/self/exe。/proc 是否已挂载？没有 /proc 无法继续安装。"
     fi
 }
 
 get_bitness() {
     need_cmd head
-    # Architecture detection without dependencies beyond coreutils.
-    # ELF files start out "\x7fELF", and the following byte is
-    #   0x01 for 32-bit and
-    #   0x02 for 64-bit.
-    # The printf builtin on some shells like dash only supports octal
-    # escape sequences, so we use those.
+    # 仅依赖 coreutils 进行架构位数检测。
+    # ELF 文件以 "\x7fELF" 开头，紧随其后的字节为：
+    #   0x01 表示 32 位，
+    #   0x02 表示 64 位。
+    # 某些 shell（如 dash）内置的 printf 仅支持八进制转义序列，因此这里使用八进制。
     local _current_exe_head
     _current_exe_head=$(head -c 5 /proc/self/exe )
     if [ "$_current_exe_head" = "$(printf '\177ELF\001')" ]; then
@@ -931,16 +924,16 @@ get_bitness() {
     elif [ "$_current_exe_head" = "$(printf '\177ELF\002')" ]; then
         echo 64
     else
-        err "unknown platform bitness"
+        err "未知的平台位数"
     fi
 }
 
 is_host_amd64_elf() {
     need_cmd head
     need_cmd tail
-    # ELF e_machine detection without dependencies beyond coreutils.
-    # Two-byte field at offset 0x12 indicates the CPU,
-    # but we're interested in it being 0x3E to indicate amd64, or not that.
+    # 仅依赖 coreutils 检测 ELF e_machine 字段。
+    # 偏移 0x12 处的双字节字段表示 CPU 类型，
+    # 这里只关心它是否为 0x3E（代表 amd64）。
     local _current_exe_machine
     _current_exe_machine=$(head -c 19 /proc/self/exe | tail -c 1)
     [ "$_current_exe_machine" = "$(printf '\076')" ]
@@ -951,7 +944,7 @@ get_endianness() {
     local suffix_eb=$2
     local suffix_el=$3
 
-    # detect endianness without od/hexdump, like get_bitness() does.
+    # 与 get_bitness() 类似，不依赖 od/hexdump 检测字节序。
     need_cmd head
     need_cmd tail
 
@@ -962,7 +955,7 @@ get_endianness() {
     elif [ "$_current_exe_endianness" = "$(printf '\002')" ]; then
         echo "${cputype}${suffix_eb}"
     else
-        err "unknown platform endianness"
+        err "未知的平台字节序"
     fi
 }
 
@@ -977,7 +970,7 @@ err() {
 
 need_cmd() {
     if ! check_cmd "$1"; then
-        err "need '$1' (command not found)"
+        err "缺少必需命令 '$1'（未找到该命令）"
     fi
 }
 
@@ -997,7 +990,7 @@ verify_sha256() {
         *[!0-9a-f]*) _expected="" ;;
     esac
     if [ "${#_expected}" -ne 64 ]; then
-        say "❌ Install failed: malformed checksum file for $3." >&2
+        say "❌ 安装失败：$3 的校验和文件格式错误。" >&2
         return 1
     fi
     if check_cmd sha256sum; then
@@ -1009,34 +1002,31 @@ verify_sha256() {
     elif check_cmd openssl; then
         _actual="$(openssl dgst -sha256 -r "$1")" || _actual=""
     else
-        say "❌ Install failed: need 'sha256sum', 'shasum', 'sha256' or 'openssl' to verify the download." >&2
+        say "❌ 安装失败：需要 'sha256sum'、'shasum'、'sha256' 或 'openssl' 来校验下载文件。" >&2
         return 1
     fi
     _actual="${_actual%% *}"
     if [ -z "$_actual" ]; then
-        say "❌ Install failed: could not compute the SHA-256 checksum of $3." >&2
+        say "❌ 安装失败：无法计算 $3 的 SHA-256 校验和。" >&2
         return 1
     fi
     if [ "$_actual" != "$_expected" ]; then
-        say "❌ Install failed: checksum mismatch for $3, the download is corrupted or was tampered with." >&2
+        say "❌ 安装失败：$3 的校验和不匹配，下载的文件可能已损坏或被篡改。" >&2
         return 1
     fi
 }
 
-# Run a command that should never fail. If the command fails execution
-# will immediately terminate with an error showing the failing
-# command.
+# 运行不应失败的命令。如果命令执行失败，将立即终止并输出失败的命令。
 ensure() {
-    if ! "$@"; then err "command failed: $*"; fi
+    if ! "$@"; then err "命令执行失败：$*"; fi
 }
 
-# This wraps curl or wget. Try curl first, if not installed,
-# use wget instead.
+# 封装 curl 或 wget。优先尝试 curl；若未安装，则改用 wget。
 downloader() {
     local _dld
     local _not_found="${4-}"
     if [ -z "$_not_found" ]; then
-        _not_found="❌  Binary for platform '${3-}' not found, this platform may be unsupported."
+        _not_found="❌ 未找到适用于平台 '${3-}' 的二进制文件，当前平台可能不受支持。"
     fi
     local _ciphersuites
     local _err
@@ -1047,7 +1037,7 @@ downloader() {
     elif check_cmd wget; then
         _dld=wget
     else
-        _dld='curl or wget' # to be used in error message of need_cmd
+        _dld='curl 或 wget' # 用于 need_cmd 的错误提示中
     fi
 
     if [ "$1" = --check ]; then
@@ -1061,9 +1051,9 @@ downloader() {
             _err=$(curl $_retry --proto '=https' --tlsv1.2 --ciphers "$_ciphersuites" --silent --show-error --fail --location "$1" --output "$2" 2>&1)
             _status=$?
         else
-            echo "Warning: Not enforcing strong cipher suites for TLS, this is potentially less secure"
+            echo "警告：未强制启用强 TLS 加密套件，安全性可能有所降低"
             if ! check_help_for "$3" curl --proto --tlsv1.2; then
-                echo "Warning: Not enforcing TLS v1.2, this is potentially less secure"
+                echo "警告：未强制启用 TLS v1.2，安全性可能有所降低"
                 _err=$(curl $_retry --silent --show-error --fail --location "$1" --output "$2" 2>&1)
                 _status=$?
             else
@@ -1081,7 +1071,7 @@ downloader() {
         return $_status
     elif [ "$_dld" = wget ]; then
         if [ "$(wget -V 2>&1|head -2|tail -1|cut -f1 -d" ")" = "BusyBox" ]; then
-            echo "Warning: using the BusyBox version of wget.  Not enforcing strong cipher suites for TLS or TLS v1.2, this is potentially less secure"
+            echo "警告：正在使用 BusyBox 版本的 wget。未强制启用强 TLS 加密套件或 TLS v1.2，安全性可能有所降低"
             _err=$(wget "$1" -O "$2" 2>&1)
             _status=$?
         else
@@ -1091,9 +1081,9 @@ downloader() {
                 _err=$(wget --https-only --secure-protocol=TLSv1_2 --ciphers "$_ciphersuites" "$1" -O "$2" 2>&1)
                 _status=$?
             else
-                echo "Warning: Not enforcing strong cipher suites for TLS, this is potentially less secure"
+                echo "警告：未强制启用强 TLS 加密套件，安全性可能有所降低"
                 if ! check_help_for "$3" wget --https-only --secure-protocol; then
-                    echo "Warning: Not enforcing TLS v1.2, this is potentially less secure"
+                    echo "警告：未强制启用 TLS v1.2，安全性可能有所降低"
                     _err=$(wget "$1" -O "$2" 2>&1)
                     _status=$?
                 else
@@ -1111,14 +1101,14 @@ downloader() {
         fi
         return $_status
     else
-        err "Unknown downloader"   # should not reach here
+        err "未知的下载工具"   # 正常情况下不应执行到此处
     fi
 }
 
-# Check if curl supports the --retry flag, then pass it to the curl invocation.
+# 检查 curl 是否支持 --retry 参数，若支持则在调用 curl 时传入。
 check_curl_for_retry_support() {
   local _retry_supported=""
-  # "unspecified" is for arch, allows for possibility old OS using macports, homebrew, etc.
+  # 将架构参数设为 "notspecified"，以兼容在旧系统上使用 MacPorts、Homebrew 等情况
   if check_help_for "notspecified" "curl" "--retry"; then
     _retry_supported="--retry 3"
   fi
@@ -1149,21 +1139,20 @@ check_help_for() {
         if check_cmd sw_vers; then
             case $(sw_vers -productVersion) in
                 10.*)
-                    # If we're running on macOS, older than 10.13, then we always
-                    # fail to find these options to force fallback
+                    # 若运行在低于 10.13 的 macOS 上，则始终视为不支持这些选项以强制回退
                     if [ "$(sw_vers -productVersion | cut -d. -f2)" -lt 13 ]; then
-                        # Older than 10.13
-                        echo "Warning: Detected macOS platform older than 10.13"
+                        # 低于 10.13 版本
+                        echo "警告：检测到低于 10.13 版本的 macOS 平台"
                         return 1
                     fi
                     ;;
                 11.*)
-                    # We assume Big Sur will be OK for now
+                    # 暂时假定 Big Sur 可以正常支持
                     ;;
                 *)
-                    # Unknown product version, warn and continue
-                    echo "Warning: Detected unknown macOS major version: $(sw_vers -productVersion)"
-                    echo "Warning TLS capabilities detection may fail"
+                    # 未知的系统版本，发出警告并继续
+                    echo "警告：检测到未知的 macOS 主版本：$(sw_vers -productVersion)"
+                    echo "警告：TLS 能力检测可能会失败"
                     ;;
             esac
         fi
@@ -1177,15 +1166,14 @@ check_help_for() {
         fi
     done
 
-    true # not strictly needed
+    true # 非严格必需
 }
 
-# Return cipher suite string specified by user, otherwise return strong TLS 1.2-1.3 cipher suites
-# if support by local tools is detected. Detection currently supports these curl backends:
-# GnuTLS and OpenSSL (possibly also LibreSSL and BoringSSL). Return value can be empty.
+# 返回用户指定的加密套件字符串；若未指定，则在检测到本地工具支持时返回强 TLS 1.2-1.3 加密套件。
+# 当前检测支持以下 curl 后端：GnuTLS 和 OpenSSL（可能也支持 LibreSSL 和 BoringSSL）。返回值可能为空。
 get_ciphersuites_for_curl() {
     if [ -n "${RUSTUP_TLS_CIPHERSUITES-}" ]; then
-        # user specified custom cipher suites, assume they know what they're doing
+        # 用户指定了自定义加密套件，假定其清楚自己在做什么
         RETVAL="$RUSTUP_TLS_CIPHERSUITES"
         return
     fi
@@ -1207,7 +1195,7 @@ get_ciphersuites_for_curl() {
 
     local _args_supported="no"
     if [ "$_backend_supported" = "yes" ]; then
-        # "unspecified" is for arch, allows for possibility old OS using macports, homebrew, etc.
+        # 将架构参数设为 "notspecified"，以兼容在旧系统上使用 MacPorts、Homebrew 等情况
         if check_help_for "notspecified" "curl" "--tlsv1.2" "--ciphers" "--proto"; then
             _args_supported="yes"
         fi
@@ -1225,24 +1213,23 @@ get_ciphersuites_for_curl() {
     RETVAL="$_cs"
 }
 
-# Return cipher suite string specified by user, otherwise return strong TLS 1.2-1.3 cipher suites
-# if support by local tools is detected. Detection currently supports these wget backends:
-# GnuTLS and OpenSSL (possibly also LibreSSL and BoringSSL). Return value can be empty.
+# 返回用户指定的加密套件字符串；若未指定，则在检测到本地工具支持时返回强 TLS 1.2-1.3 加密套件。
+# 当前检测支持以下 wget 后端：GnuTLS 和 OpenSSL（可能也支持 LibreSSL 和 BoringSSL）。返回值可能为空。
 get_ciphersuites_for_wget() {
     if [ -n "${RUSTUP_TLS_CIPHERSUITES-}" ]; then
-        # user specified custom cipher suites, assume they know what they're doing
+        # 用户指定了自定义加密套件，假定其清楚自己在做什么
         RETVAL="$RUSTUP_TLS_CIPHERSUITES"
         return
     fi
 
     local _cs=""
     if wget -V | grep -q '\-DHAVE_LIBSSL'; then
-        # "unspecified" is for arch, allows for possibility old OS using macports, homebrew, etc.
+        # 将架构参数设为 "notspecified"，以兼容在旧系统上使用 MacPorts、Homebrew 等情况
         if check_help_for "notspecified" "wget" "TLSv1_2" "--ciphers" "--https-only" "--secure-protocol"; then
             _cs=$(get_strong_ciphersuites_for "openssl")
         fi
     elif wget -V | grep -q '\-DHAVE_LIBGNUTLS'; then
-        # "unspecified" is for arch, allows for possibility old OS using macports, homebrew, etc.
+        # 将架构参数设为 "notspecified"，以兼容在旧系统上使用 MacPorts、Homebrew 等情况
         if check_help_for "notspecified" "wget" "TLSv1_2" "--ciphers" "--https-only" "--secure-protocol"; then
             _cs=$(get_strong_ciphersuites_for "gnutls")
         fi
@@ -1251,25 +1238,24 @@ get_ciphersuites_for_wget() {
     RETVAL="$_cs"
 }
 
-# Return strong TLS 1.2-1.3 cipher suites in OpenSSL or GnuTLS syntax. TLS 1.2
-# excludes non-ECDHE and non-AEAD cipher suites. DHE is excluded due to bad
-# DH params often found on servers (see RFC 7919). Sequence matches or is
-# similar to Firefox 68 ESR with weak cipher suites disabled via about:config.
-# $1 must be openssl or gnutls.
+# 以 OpenSSL 或 GnuTLS 语法返回强 TLS 1.2-1.3 加密套件。TLS 1.2 排除了
+# 非 ECDHE 和非 AEAD 加密套件。由于服务器常存在较弱的 DH 参数，因此排除了
+# DHE（参见 RFC 7919）。套件顺序与在 about:config 中禁用弱加密套件后的
+# Firefox 68 ESR 一致或相近。
+# $1 必须为 openssl 或 gnutls。
 get_strong_ciphersuites_for() {
     if [ "$1" = "openssl" ]; then
-        # OpenSSL is forgiving of unknown values, no problems with TLS 1.3 values on versions that don't support it yet.
+        # OpenSSL 对未知值具有容错性，在尚不支持 TLS 1.3 的版本上传入 TLS 1.3 套件也不会报错。
         echo "TLS_AES_128_GCM_SHA256:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_256_GCM_SHA384:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384"
     elif [ "$1" = "gnutls" ]; then
-        # GnuTLS isn't forgiving of unknown values, so this may require a GnuTLS version that supports TLS 1.3 even if wget doesn't.
-        # Begin with SECURE128 (and higher) then remove/add to build cipher suites. Produces same 9 cipher suites as OpenSSL but in slightly different order.
+        # GnuTLS 对未知值不具容错性，因此即使 wget 不支持 TLS 1.3，也可能需要支持 TLS 1.3 的 GnuTLS 版本。
+        # 从 SECURE128（及更高级别）开始增删以构建加密套件列表，生成的 9 个加密套件与 OpenSSL 相同，仅顺序略有差异。
         echo "SECURE128:-VERS-SSL3.0:-VERS-TLS1.0:-VERS-TLS1.1:-VERS-DTLS-ALL:-CIPHER-ALL:-MAC-ALL:-KX-ALL:+AEAD:+ECDHE-ECDSA:+ECDHE-RSA:+AES-128-GCM:+CHACHA20-POLY1305:+AES-256-GCM"
     fi
 }
 
-# This is just for indicating that commands' results are being
-# intentionally ignored. Usually, because it's being executed
-# as part of error handling.
+# 仅用于标明有意忽略命令的执行结果。
+# 通常在错误处理流程中使用。
 ignore() {
     "$@"
 }
